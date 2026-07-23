@@ -1,42 +1,149 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emergency Fund Calculator — How Much Do You Need? | Tabutility</title>
+  <meta name="description" content="Calculate your ideal emergency fund size based on your monthly expenses and risk profile. Find out how long it will take to save it." />
+  <meta name="keywords" content="emergency fund calculator, how much emergency fund, 3 months expenses, 6 months savings, financial safety net" />
+  <link rel="canonical" href="https://emergency-fund.tabutility.com/" />
+  <meta property="og:title" content="Emergency Fund Calculator" />
+  <meta property="og:description" content="Calculate exactly how much you need in your emergency fund and how long to build it." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
+  <meta name="robots" content="index, follow" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7039091592734005" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-78VZWJ5B1W"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-78VZWJ5B1W');</script>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body style="margin:0;background:#f8faff;font-family:'Segoe UI',Arial,sans-serif">
+<div id="root"></div>
+<script type="text/babel">
+//<![CDATA[
+const { useState } = React;
 
-    <!-- ✏️ UPDATE THESE FOR EVERY NEW TOOL -->
-    <title>TOOL NAME — TOOL TAGLINE | Tabutility</title>
-    <meta name="description" content="TOOL DESCRIPTION. No sign-up, runs in your browser." />
-    <meta name="keywords" content="KEYWORD 1, KEYWORD 2, KEYWORD 3, free TOOL NAME" />
-    <link rel="canonical" href="https://SUBDOMAIN.tabutility.com/" />
-    <meta property="og:url" content="https://SUBDOMAIN.tabutility.com/" />
-    <meta property="og:title" content="TOOL NAME — TOOL TAGLINE" />
-    <meta property="og:description" content="TOOL DESCRIPTION. Free, no sign-up." />
-    <meta name="twitter:title" content="TOOL NAME — TOOL TAGLINE" />
-    <meta name="twitter:description" content="TOOL DESCRIPTION. Free, no sign-up." />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>EMOJI</text></svg>" />
-    <!-- ✏️ END OF SECTION TO UPDATE -->
+const expenses = [
+  { key:'rent', label:'Rent / Mortgage', default: 1500 },
+  { key:'food', label:'Food & Groceries', default: 600 },
+  { key:'transport', label:'Transport / Car', default: 400 },
+  { key:'utilities', label:'Utilities & Bills', default: 250 },
+  { key:'insurance', label:'Insurance', default: 200 },
+  { key:'other', label:'Other Essentials', default: 300 },
+];
 
-    <!-- DO NOT CHANGE ANYTHING BELOW THIS LINE -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Tabutility" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="robots" content="index, follow" />
+function fmt(n) { return '$' + Math.round(n).toLocaleString(); }
 
-    <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7039091592734005" crossorigin="anonymous"></script>
+function App() {
+  const [vals, setVals] = useState(Object.fromEntries(expenses.map(e=>[e.key, e.default])));
+  const [months, setMonths] = useState(6);
+  const [saved, setSaved] = useState(2000);
+  const [monthly, setMonthly] = useState(500);
 
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-78VZWJ5B1W"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-78VZWJ5B1W');
-    </script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+  const totalMonthly = expenses.reduce((s,e)=>s+Number(vals[e.key])||0, 0);
+  const target = totalMonthly * months;
+  const remaining = Math.max(0, target - Number(saved));
+  const monthsToGoal = remaining > 0 && Number(monthly) > 0 ? Math.ceil(remaining / Number(monthly)) : 0;
+
+  const riskLabel = months <= 3 ? 'Minimal (3 months)' : months <= 6 ? 'Standard (6 months)' : 'Conservative (9–12 months)';
+
+  return (
+    <div style={{maxWidth:520,margin:'0 auto',paddingBottom:40}}>
+      <div style={{background:'#1a1a2e',padding:'12px 20px',display:'flex',alignItems:'center',justifyContent:'space-between'}}>
+        <a href="https://tabutility.com" style={{color:'#a5b4fc',textDecoration:'none',fontSize:14}}>← All Tools</a>
+        <span style={{color:'#fff',fontWeight:700,fontSize:15}}>⚡ Tabutility</span>
+      </div>
+      <div style={{background:'linear-gradient(135deg,#0284c7,#0369a1)',padding:'28px 20px',textAlign:'center',color:'#fff'}}>
+        <div style={{fontSize:36,marginBottom:8}}>🛡️</div>
+        <h1 style={{margin:'0 0 6px',fontSize:22,fontWeight:900}}>Emergency Fund Calculator</h1>
+        <p style={{margin:0,fontSize:13,opacity:0.85}}>How much do you need? How long will it take?</p>
+      </div>
+      <div style={{padding:20}}>
+        <div style={{background:'#fff',borderRadius:14,padding:20,boxShadow:'0 2px 12px rgba(0,0,0,0.06)',marginBottom:16}}>
+          <div style={{fontWeight:700,fontSize:14,color:'#374151',marginBottom:12}}>Monthly Essential Expenses</div>
+          {expenses.map(e=>(
+            <div key={e.key} style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:10}}>
+              <label style={{fontSize:13,color:'#6b7280',flex:1}}>{e.label}</label>
+              <div style={{position:'relative'}}>
+                <span style={{position:'absolute',left:10,top:'50%',transform:'translateY(-50%)',color:'#9ca3af',fontSize:13}}>$</span>
+                <input type="number" value={vals[e.key]} onChange={ev=>{const n={...vals};n[e.key]=ev.target.value;setVals(n);}}
+                  style={{width:110,padding:'8px 8px 8px 22px',borderRadius:8,border:'1px solid #e5e7eb',fontSize:14,outline:'none'}} />
+              </div>
+            </div>
+          ))}
+          <div style={{borderTop:'2px solid #f0f0f0',marginTop:8,paddingTop:8,display:'flex',justifyContent:'space-between',fontWeight:700}}>
+            <span style={{color:'#374151'}}>Total Monthly</span>
+            <span style={{color:'#0284c7'}}>{fmt(totalMonthly)}</span>
+          </div>
+        </div>
+
+        <div style={{background:'#fff',borderRadius:14,padding:20,boxShadow:'0 2px 12px rgba(0,0,0,0.06)',marginBottom:16}}>
+          <label style={{fontSize:13,fontWeight:600,color:'#374151',display:'block',marginBottom:8}}>Coverage Target</label>
+          <div style={{display:'flex',gap:8,marginBottom:8}}>
+            {[3,6,9,12].map(m=>(
+              <button key={m} onClick={()=>setMonths(m)} style={{flex:1,padding:'9px 4px',borderRadius:10,border:`2px solid ${months===m?'#0284c7':'#e5e7eb'}`,background:months===m?'#0284c7':'#fff',color:months===m?'#fff':'#374151',fontWeight:600,cursor:'pointer',fontSize:13}}>
+                {m}mo
+              </button>
+            ))}
+          </div>
+          <div style={{fontSize:12,color:'#6b7280'}}>{riskLabel}</div>
+        </div>
+
+        <div style={{background:'#eff6ff',borderRadius:14,padding:20,textAlign:'center',marginBottom:16}}>
+          <div style={{fontSize:13,color:'#6b7280',fontWeight:600}}>YOUR EMERGENCY FUND TARGET</div>
+          <div style={{fontSize:44,fontWeight:900,color:'#0284c7',margin:'6px 0'}}>{fmt(target)}</div>
+          <div style={{fontSize:13,color:'#6b7280'}}>{months} months × {fmt(totalMonthly)}/month</div>
+        </div>
+
+        <div style={{background:'#fff',borderRadius:14,padding:20,boxShadow:'0 2px 12px rgba(0,0,0,0.06)',marginBottom:16}}>
+          <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:12}}>
+            <div>
+              <label style={{fontSize:13,fontWeight:600,color:'#374151',display:'block',marginBottom:6}}>Already Saved</label>
+              <div style={{position:'relative'}}>
+                <span style={{position:'absolute',left:10,top:'50%',transform:'translateY(-50%)',color:'#9ca3af'}}>$</span>
+                <input type="number" value={saved} onChange={e=>setSaved(e.target.value)}
+                  style={{width:'100%',padding:'10px 10px 10px 24px',borderRadius:10,border:'2px solid #e5e7eb',fontSize:15,boxSizing:'border-box'}} />
+              </div>
+            </div>
+            <div>
+              <label style={{fontSize:13,fontWeight:600,color:'#374151',display:'block',marginBottom:6}}>Save Per Month</label>
+              <div style={{position:'relative'}}>
+                <span style={{position:'absolute',left:10,top:'50%',transform:'translateY(-50%)',color:'#9ca3af'}}>$</span>
+                <input type="number" value={monthly} onChange={e=>setMonthly(e.target.value)}
+                  style={{width:'100%',padding:'10px 10px 10px 24px',borderRadius:10,border:'2px solid #e5e7eb',fontSize:15,boxSizing:'border-box'}} />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {remaining === 0 ? (
+          <div style={{background:'#f0fdf4',borderRadius:14,padding:20,textAlign:'center',border:'2px solid #bbf7d0'}}>
+            <div style={{fontSize:28,marginBottom:6}}>🎉</div>
+            <div style={{fontWeight:900,color:'#059669',fontSize:18}}>You're fully funded!</div>
+            <div style={{fontSize:13,color:'#065f46',marginTop:4}}>Your emergency fund meets the {months}-month target.</div>
+          </div>
+        ) : (
+          <div style={{background:'#fff',borderRadius:14,padding:20,boxShadow:'0 2px 12px rgba(0,0,0,0.06)'}}>
+            <div style={{display:'flex',justifyContent:'space-between',marginBottom:10,fontSize:14}}>
+              <span style={{color:'#6b7280'}}>Still needed</span><strong style={{color:'#ef4444'}}>{fmt(remaining)}</strong>
+            </div>
+            <div style={{background:'#f3f4f6',borderRadius:8,height:10,overflow:'hidden',marginBottom:12}}>
+              <div style={{background:'#0284c7',height:'100%',width:`${Math.min(100,(Number(saved)/target*100))}%`,borderRadius:8,transition:'width 0.3s'}} />
+            </div>
+            <div style={{textAlign:'center',fontWeight:700,fontSize:16,color:'#0284c7'}}>
+              {Number(monthly) > 0 ? `${monthsToGoal} months to reach your goal` : 'Enter monthly savings amount'}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+//]]>
+</script>
+</body>
 </html>
