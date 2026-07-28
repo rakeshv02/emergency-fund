@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://emergency-fund.tabutility.com/sitemap.xml
